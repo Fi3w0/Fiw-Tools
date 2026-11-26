@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "max_lines": 400,
+  "sources": [
+    "**/*.java",
+    "**/*.kt"
+  ],
+  "size_exempt": [
+    "**/src/test/**",
+    "buildSrc/**"
+  ],
+  "ratchet": {
+    "common-1.21.1/src/main/kotlin/com/fiw/tools/ability/impl/SlashBarrageAbility.kt": 578,
+    "common-1.21.1/src/main/kotlin/com/fiw/tools/build/ItemBuilder.kt": 431,
+    "common-1.21.11/src/main/kotlin/com/fiw/tools/ability/impl/SlashBarrageAbility.kt": 581,
+    "common-1.21.11/src/main/kotlin/com/fiw/tools/build/ItemBuilder.kt": 464,
+    "common-1.21.8/src/main/kotlin/com/fiw/tools/ability/impl/SlashBarrageAbility.kt": 580,
+    "common-1.21.8/src/main/kotlin/com/fiw/tools/build/ItemBuilder.kt": 464,
+    "common-26.1.2/src/main/kotlin/com/fiw/tools/ability/impl/SlashBarrageAbility.kt": 581,
+    "common-26.1.2/src/main/kotlin/com/fiw/tools/build/ItemBuilder.kt": 464,
+    "common-26.3/src/main/kotlin/com/fiw/tools/ability/impl/SlashBarrageAbility.kt": 581,
+    "common-26.3/src/main/kotlin/com/fiw/tools/build/ItemBuilder.kt": 464,
+    "core/src/main/kotlin/com/fiw/tools/config/ItemConfigParser.kt": 466,
+    "core/src/main/kotlin/com/fiw/tools/config/ItemDefinition.kt": 410
+  },
+  "boundaries": [
+    {
+      "name": "core has no Minecraft or loader code",
+      "paths": [
+        "core/**/*.java",
+        "core/**/*.kt"
+      ],
+      "forbid": [
+        "^\\s*import\\s+(net\\.minecraft|com\\.mojang|net\\.fabricmc|net\\.neoforged|net\\.minecraftforge)\\b"
+      ]
+    },
+    {
+      "name": "common code has no loader-specific code",
+      "paths": [
+        "common*/**/*.java",
+        "common*/**/*.kt"
+      ],
+      "forbid": [
+        "^\\s*import\\s+(net\\.fabricmc|net\\.neoforged|net\\.minecraftforge)\\b"
+      ]
+    }
+  ],
+  "forbid": [
+    {
+      "name": "no machine-specific paths",
+      "paths": [
+        "**/*.java",
+        "**/*.kt",
+        "**/*.json",
+        "**/*.gradle",
+        "**/*.kts",
+        "**/*.properties"
+      ],
+      "patterns": [
+        "/Users/fiw\\b",
+        "/home/fiw\\b",
+        "C:\\\\\\\\Users\\\\\\\\"
+      ]
+    }
+  ]
+}
