@@ -1,18 +1,16 @@
 package com.fiw.tools.recipe
 
 import com.fiw.tools.mixin.RecipeManagerAccessor
-import com.fiw.tools.mixin.RecipeMapInvoker
-import com.google.common.collect.ImmutableMap
-import com.google.common.collect.ImmutableMultimap
+import com.mojang.serialization.Lifecycle
+import net.minecraft.core.MappedRegistry
+import net.minecraft.core.RegistrationInfo
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
 import net.minecraft.resources.ResourceKey
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
-import net.minecraft.world.item.crafting.Recipe
 import net.minecraft.world.item.crafting.RecipeHolder
 import net.minecraft.world.item.crafting.RecipeMap
-import net.minecraft.world.item.crafting.RecipeType
 import org.slf4j.LoggerFactory
 
 /**
@@ -62,17 +60,14 @@ object RecipeInjector {
     }
 
     /**
-     * 26.3's RecipeMap.create only reads the recipe registry. Build the same by-type and by-key
-     * maps that create() builds and hand them to RecipeMap's private constructor.
+     * 26.3's RecipeMap.create only reads a recipe registry, so the recipes go through a throwaway
+     * one. Don't build the RecipeMap directly: Fabric's recipe sync fills its own field inside
+     * create(), and a map without it disconnects every player whose client asks for synced recipes.
      */
     private fun recipeMapOf(recipes: List<RecipeHolder<*>>): RecipeMap {
-        val byType = ImmutableMultimap.builder<RecipeType<*>, RecipeHolder<*>>()
-        val byKey = ImmutableMap.builder<ResourceKey<Recipe<*>>, RecipeHolder<*>>()
-        for (holder in recipes) {
-            byType.put(holder.value().type, holder)
-            byKey.put(holder.id(), holder)
-        }
-        return RecipeMapInvoker.`fiwTools$create`(byType.build(), byKey.build())
+        val registry = MappedRegistry(Registries.RECIPE, Lifecycle.stable())
+        for (holder in recipes) registry.register(holder.id(), holder.value(), RegistrationInfo.BUILT_IN)
+        return RecipeMap.create(registry)
     }
 
     private fun sanitizePath(id: String): String =
