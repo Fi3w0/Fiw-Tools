@@ -8,7 +8,7 @@ modId = "fiw_tools"
 version = "${version}"
 displayName = "Fiw Custom Items"
 authors = "Fiw"
-logoFile = "icon.png"
+iconFile = "icon.png"
 description = "Create custom server-side items, weapons, armor, food and abilities from JSON. Clients do not need this mod."
 
 [[mixins]]
