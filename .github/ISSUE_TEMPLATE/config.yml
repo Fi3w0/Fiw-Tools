@@ -9,3 +9,6 @@ contact_links:
   - name: Modrinth page
     url: https://modrinth.com/mod/fiw-custom-items
     about: Downloads and version list.
+  - name: CurseForge page
+    url: https://www.curseforge.com/minecraft/mc-mods/fiw-custom-items
+    about: Downloads and version list.
