@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Each release's section 
 is used as the GitHub Release notes by the release workflow when the tag matches the
 version header.
 
+## [1.3.5] - Fabric 26.3 login fix
+
+> **⚠ Update if you run Fabric 26.3:** with 1.3.4, players could be disconnected while joining. Other versions and NeoForge did not have this problem.
+
+### Fixed
+- **Fabric 26.3:** players whose client asks the server for recipes (with JEI, for example) were disconnected at login with "Invalid player data". ([#3](https://github.com/Fi3w0/Fiw-Tools/issues/3))
+- **NeoForge 26.3:** no more warning about the deprecated `logoFile` setting when the game starts.
+
 ## [1.3.4] - Decoys
 
 ### Added
